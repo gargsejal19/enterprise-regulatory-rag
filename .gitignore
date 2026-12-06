@@ -1,0 +1,9 @@
+@"
+.env
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+p1_vector_store.json
+"@ | Set-Content .gitignore
