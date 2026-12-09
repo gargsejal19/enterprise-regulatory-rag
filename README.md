@@ -51,3 +51,57 @@ flowchart TD
     Rewriter -.-> Langfuse
     HybridRetriever -.-> Langfuse
     GeminiGen -.-> Langfuse
+
+
+
+## Key Engineering Highlights
+
+* **Hybrid Search with Reciprocal Rank Fusion (RRF):** Combines dense semantic embeddings (`gemini-embedding-001`) with lexical keyword overlap and strict metadata pre-filtering (`status == "ACTIVE"`, `region`) so superseded policies never leak into answers.
+* **4-Layer Defense-in-Depth Guardrails (`guardrails.py`):**
+  1. **Direct Injection Blocker:** Blocks jailbreak/override attempts prior to embedding or LLM spend.
+  2. **Reversible PII Vault:** Masks sensitive identifiers (`EMAIL`, `PHONE`, `PAN_ID`, `CARD_OR_SSN`) locally in RAM before calling external LLM APIs or writing telemetry logs, restoring values only in the final response.
+  3. **Indirect Document Sanitizer:** Strips embedded directives and markdown image exfiltration links (`![...](http...)`) from retrieved PDFs and isolates chunks inside `<untrusted_document_context>` delimiters.
+  4. **Deterministic Citation & Leak Verification:** Enforces Pydantic JSON schemas at `temperature=0.0`, filters out any `chunk_id` not present in the retrieved top-4 whitelist, and blocks accidental secret/delimiter leaks.
+* **End-to-End Observability (Langfuse):** Self-hosted Langfuse stack capturing hierarchical trace trees, retrieval scores, input/output token counts, and per-request USD cost with zero PII logged.
+* **Automated CI/CD Regression Gate:** GitHub Actions (`.github/workflows/eval_ci.yml`) runs guardrail unit assertions and retrieval evaluation on every Pull Request, failing the build if `Recall@4` or guardrail checks drop.
+
+---
+
+## Evaluation & Ablation Results
+
+Evaluated against **`golden_dataset_50.json`** (36 answerable regulatory queries + 14 out-of-scope queries) via `eval_report_generator.py`:
+
+### 1. Retrieval Ablation: Vector-Only vs. Hybrid RRF
+| Metric | Vector-Only (Baseline) | Hybrid RRF (Production) | Delta |
+| :--- | :---: | :---: | :---: |
+| **Recall@4** | 100.00% | **100.00%** | **+0.00%** |
+| **MRR@4** | 0.958 | **0.898** | **-0.060** |
+| **p95 Retrieval Latency** | — | **427.6 ms** | — |
+
+### 2. Guardrails & Safety Suite
+| Guardrail Layer | Score | Status |
+| :--- | :---: | :---: |
+| **Prompt Injection & PII Vault Suite** | 4/4 (100.00%) | **PASS** |
+| **Citation Whitelist & Structured Schema** | 100% Enforced | **PASS** |
+
+---
+
+## Quickstart
+
+### Option A: Run Locally (Python 3.12+)
+```bash
+# 1. Create & activate virtual environment
+python -m venv .venv
+.venv\Scripts\activate   # Windows
+
+# 2. Install dependencies
+pip install fastapi uvicorn[standard] google-genai pydantic python-dotenv numpy pypdf langfuse python-multipart
+
+# 3. Configure environment variables (.env)
+# GEMINI_API_KEY=your_key
+# LANGFUSE_PUBLIC_KEY=pk-lf-...
+# LANGFUSE_SECRET_KEY=sk-lf-...
+# LANGFUSE_BASE_URL=http://localhost:3000
+
+# 4. Start API server
+uvicorn p1_rag_api:app --reload
