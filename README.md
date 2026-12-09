@@ -51,8 +51,9 @@ flowchart TD
     Rewriter -.-> Langfuse
     HybridRetriever -.-> Langfuse
     GeminiGen -.-> Langfuse
+```
 
-
+---
 
 ## Key Engineering Highlights
 
@@ -105,3 +106,32 @@ pip install fastapi uvicorn[standard] google-genai pydantic python-dotenv numpy 
 
 # 4. Start API server
 uvicorn p1_rag_api:app --reload
+```
+Open interactive API docs at **`http://127.0.0.1:8000/docs`**.
+
+### Option B: Run with Docker Compose
+```bash
+docker compose up --build
+```
+
+### Run Automated Evaluation Suite
+```bash
+python eval_report_generator.py --dataset golden_dataset_50.json
+```
+
+---
+
+## Project Structure
+```text
+├── p1_rag_api.py              # FastAPI REST & SSE streaming endpoints + Hybrid RRF retrieval
+├── guardrails.py              # PII Vault, prompt-injection detector, PDF sanitizer, output validator
+├── eval_report_generator.py   # Ablation benchmark & CI regression gate
+├── eval_report.md             # Generated evaluation metrics report
+├── golden_dataset.json        # Fast CI evaluation subset
+├── golden_dataset_50.json     # Full 50-question regulatory benchmark dataset
+├── p1_vector_store.json       # Pre-indexed regulatory document chunks & embeddings
+├── Dockerfile                 # Production container image
+├── docker-compose.yml         # Container orchestration linked to Langfuse
+└── .github/workflows/
+    └── eval_ci.yml            # GitHub Actions PR evaluation & guardrail gate
+```
