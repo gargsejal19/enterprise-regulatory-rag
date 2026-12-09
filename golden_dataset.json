@@ -1,0 +1,148 @@
+[
+  {
+    "id": "q01",
+    "type": "direct_fact",
+    "question": "What is the revised Bank Rate announced in the circular?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc"],
+    "ground_truth_answer": "The revised Bank Rate is 6.25 per cent with immediate effect."
+  },
+  {
+    "id": "q02",
+    "type": "direct_fact",
+    "question": "What was the previous Bank Rate before the revision?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc"],
+    "ground_truth_answer": "The previous Bank Rate was 5.75 per cent."
+  },
+  {
+    "id": "q03",
+    "type": "direct_fact",
+    "question": "By how many basis points was the Bank Rate revised upwards?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc"],
+    "ground_truth_answer": "The Bank Rate was revised upwards by 50 basis points."
+  },
+  {
+    "id": "q04",
+    "type": "direct_fact",
+    "question": "When does the revised Bank Rate take effect?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc"],
+    "ground_truth_answer": "The revised Bank Rate takes effect with immediate effect from December 04, 2026."
+  },
+  {
+    "id": "q05",
+    "type": "direct_fact",
+    "question": "Who signed the RBI circular on the change in Bank Rate?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc"],
+    "ground_truth_answer": "Manoranjan Padhy, Chief General Manager, signed the circular."
+  },
+  {
+    "id": "q06",
+    "type": "direct_fact",
+    "question": "Where is the RBI Department of Regulation Central Office located?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c1_1240b6"],
+    "ground_truth_answer": "12th & 13th Floor, Nariman Bhavan, Nariman Point, Mumbai 400021."
+  },
+  {
+    "id": "q07",
+    "type": "exact_code",
+    "question": "What is the reference number and date of the circular?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c1_1240b6"],
+    "ground_truth_answer": "RBI/2026-27/324 DoR.RET.REC.272/12.01.001/2026-27 dated December 04, 2026."
+  },
+  {
+    "id": "q08",
+    "type": "exact_code",
+    "question": "Which earlier circular dated October 07, 2026 is referenced in this notice?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc"],
+    "ground_truth_answer": "Circular DoR.RET.REC.239/12.01.001/2026-27 dated October 07, 2026."
+  },
+  {
+    "id": "q09",
+    "type": "paraphrase",
+    "question": "What warning does the central bank include regarding unsolicited emails or phone calls?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c1_1240b6"],
+    "ground_truth_answer": "RBI cautions that it never sends emails, SMSs, or makes calls asking for personal information such as bank account details or passwords, and never keeps or offers funds to anyone."
+  },
+  {
+    "id": "q10",
+    "type": "paraphrase",
+    "question": "Which reserve requirements are affected by the penal interest rate revision?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc"],
+    "ground_truth_answer": "Shortfalls in Cash Reserve Ratio (CRR) and Statutory Liquidity Ratio (SLR) requirements."
+  },
+  {
+    "id": "q11",
+    "type": "paraphrase",
+    "question": "How is the penalty interest calculated when a bank has a shortfall in reserve requirements?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c3_afb89e"],
+    "ground_truth_answer": "Depending on the duration of the shortfall, penal interest is charged at Bank Rate plus 3.0 percentage points or Bank Rate plus 5.0 percentage points."
+  },
+  {
+    "id": "q12",
+    "type": "paraphrase",
+    "question": "What were the existing penal interest rates before the December 04, 2026 revision?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c3_afb89e"],
+    "ground_truth_answer": "8.75 per cent (Bank Rate plus 3.0 percentage points) or 10.75 per cent (Bank Rate plus 5.0 percentage points)."
+  },
+  {
+    "id": "q13",
+    "type": "paraphrase",
+    "question": "Which policy statement announced the 50 bps rate hike?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc"],
+    "ground_truth_answer": "The Monetary Policy Statement 2026-27 dated December 04, 2026."
+  },
+  {
+    "id": "q14",
+    "type": "paraphrase",
+    "question": "Who is this RBI circular addressed to?",
+    "expected_chunk_ids": ["NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c1_1240b6"],
+    "ground_truth_answer": "It is addressed to all banks."
+  },
+  {
+    "id": "q15",
+    "type": "multi_chunk",
+    "question": "Why did the penal interest rates on CRR and SLR shortfalls increase on December 04, 2026?",
+    "expected_chunk_ids": [
+      "NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc",
+      "NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c3_afb89e"
+    ],
+    "ground_truth_answer": "Because penal interest rates on CRR and SLR shortfalls are linked to the Bank Rate (Bank Rate plus 3.0 or 5.0 percentage points), and the Bank Rate was revised upwards by 50 basis points from 5.75% to 6.25%."
+  },
+  {
+    "id": "q16",
+    "type": "multi_chunk",
+    "question": "Give the circular ID, issuing department, and the new Bank Rate in one summary.",
+    "expected_chunk_ids": [
+      "NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c1_1240b6",
+      "NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc"
+    ],
+    "ground_truth_answer": "Issued by the Department of Regulation under circular RBI/2026-27/324 DoR.RET.REC.272/12.01.001/2026-27, the Bank Rate was revised to 6.25 per cent."
+  },
+  {
+    "id": "q17",
+    "type": "unanswerable",
+    "question": "How long must wire blotters be kept under Clause 14.2(b)?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q18",
+    "type": "unanswerable",
+    "question": "What is the current Cash Reserve Ratio (CRR) percentage requirement for scheduled commercial banks?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q19",
+    "type": "unanswerable",
+    "question": "What is the SWIFT wire transfer cutoff time for USD settlements?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q20",
+    "type": "unanswerable",
+    "question": "What is the Standing Deposit Facility (SDF) rate announced in the December 2026 policy?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  }
+]

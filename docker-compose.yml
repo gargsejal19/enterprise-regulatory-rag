@@ -1,0 +1,13 @@
+services:
+  rag-api:
+    build: .
+    container_name: p1-regulatory-rag-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - LANGFUSE_BASE_URL=http://host.docker.internal:3000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
