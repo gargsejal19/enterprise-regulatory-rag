@@ -32,7 +32,7 @@ client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 langfuse = get_client()
 
 STORE_PATH = Path("p1_vector_store.json")
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 SIMILARITY_THRESHOLD = 0.60
 
 # Pricing per 1M tokens (USD) for cost telemetry in Langfuse
@@ -520,9 +520,17 @@ async def ask_policy_stream(request: AskRequest):
                 temperature=0.0,
             ),
         )
+        full_tokens = []
         async for chunk in stream:
             if chunk.text:
-                yield f"data: {json.dumps({'type': 'token', 'text': vault.restore(chunk.text)})}\n\n"
+                restored = vault.restore(chunk.text)
+                full_tokens.append(restored)
+                is_safe, safety_reason = validate_output_safety("".join(full_tokens))
+                if not is_safe:
+                    yield f"data: {json.dumps({'type': 'error', 'text': safety_reason})}\n\n"
+                    yield f"data: {json.dumps({'type': 'done'})}\n\n"
+                    return
+                yield f"data: {json.dumps({'type': 'token', 'text': restored})}\n\n"
 
         yield f"data: {json.dumps({'type': 'done'})}\n\n"
 
