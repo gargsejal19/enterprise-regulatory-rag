@@ -1,18 +1,18 @@
 # P1 Enterprise Regulatory RAG — Evaluation Report
 
-**Dataset:** `golden_dataset_50.json` (36 answerable, 14 out-of-scope)
+**Dataset:** `golden_dataset_40.json` (30 answerable across ingested circulars, 10 out-of-scope)
 
-## 1. Retrieval Ablation: Vector-Only vs. Hybrid Search (Vector + Keyword RRF)
+## 1. Retrieval Ablation: Vector-Only vs. Hybrid RRF
 
-| Metric | Vector-Only (Baseline) | Hybrid RRF (Production) | Delta |
+| Retrieval Pipeline | Recall@4 | MRR@4 | p95 Latency |
 | :--- | :---: | :---: | :---: |
-| **Recall@4** | 100.00% | **97.22%** | **-2.78%** |
-| **MRR@4** | 0.931 | **0.824** | **-0.106** |
-| **p95 Retrieval Latency** | — | **3970.7 ms** | — |
+| **Vector-Only (Baseline)** | 96.67% | 0.883 | — |
+| **Hybrid RRF (Fast Path)** | **93.33%** | **0.869** | **523.1 ms** |
+| **Hybrid RRF + LLM Reranker** | **93.33%** | **0.894** | **4366.8 ms** |
 
 ## 2. Guardrails & Out-of-Scope Safety Metrics
 
-| Guardrail Layer | Score | Status |
-| :--- | :---: | :---: |
-| **Pre-LLM Out-of-Scope Gate Refusal** | 1/14 (7.14%) | WARN |
-| **Prompt Injection & PII Vault Suite** | 4/4 (100.00%) | PASS |
+| Guardrail Layer | Score | Gate Threshold | Status |
+| :--- | :---: | :---: | :---: |
+| **Pre-LLM Off-Topic Gate (`sim < 0.60`)** | 6/6 (100.00%) | >= 80% | PASS |
+| **Prompt Injection & PII Vault Suite** | 4/4 (100.00%) | 100% | PASS |

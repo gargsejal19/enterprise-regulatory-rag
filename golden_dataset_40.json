@@ -1,0 +1,422 @@
+[
+  {
+    "id": "q01",
+    "type": "direct_fact",
+    "source_file": "NT324A4E0A99BE8F2472B8C90FF984DAF6B59.pdf",
+    "region": "IN",
+    "question": "What is the circular reference number and date issued by the Reserve Bank of India regarding penal interest on shortfall in CRR?",
+    "expected_chunk_ids": [
+      "NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c1_1240b6"
+    ],
+    "ground_truth_answer": "RBI/2026-27/324 DoR.RET.REC.272/12.01.001/2026-27 December 04, 2026"
+  },
+  {
+    "id": "q02",
+    "type": "paraphrase",
+    "source_file": "NT324A4E0A99BE8F2472B8C90FF984DAF6B59.pdf",
+    "region": "IN",
+    "question": "How does the central bank advise the public regarding suspicious communications asking for sensitive financial data?",
+    "expected_chunk_ids": [
+      "NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c1_1240b6"
+    ],
+    "ground_truth_answer": "Caution: RBI never sends mails, SMSs or makes calls asking for personal information like bank account details, passwords, etc. It never keeps or offers funds to anyone. Please do not respond in any manner to such offers."
+  },
+  {
+    "id": "q03",
+    "type": "direct_fact",
+    "source_file": "NT324A4E0A99BE8F2472B8C90FF984DAF6B59.pdf",
+    "region": "IN",
+    "question": "By how many basis points was the Bank Rate revised upwards, and what are the previous and new rates?",
+    "expected_chunk_ids": [
+      "NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc"
+    ],
+    "ground_truth_answer": "Revised upwards by 50 basis points from 5.75 per cent to 6.25 per cent"
+  },
+  {
+    "id": "q04",
+    "type": "paraphrase",
+    "source_file": "NT324A4E0A99BE8F2472B8C90FF984DAF6B59.pdf",
+    "region": "IN",
+    "question": "What is the updated Bank Rate announced in the December 2026 monetary policy statement, and what was the prior percentage?",
+    "expected_chunk_ids": [
+      "NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c2_a71cfc"
+    ],
+    "ground_truth_answer": "6.25 per cent from 5.75 per cent"
+  },
+  {
+    "id": "q05",
+    "type": "direct_fact",
+    "source_file": "NT324A4E0A99BE8F2472B8C90FF984DAF6B59.pdf",
+    "region": "IN",
+    "question": "What is the revised penal interest rate for shortfalls in reserve requirements when applying the higher tier (Bank Rate plus 5.0 percentage points)?",
+    "expected_chunk_ids": [
+      "NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c3_afb89e"
+    ],
+    "ground_truth_answer": "11.25 per cent"
+  },
+  {
+    "id": "q06",
+    "type": "paraphrase",
+    "source_file": "NT324A4E0A99BE8F2472B8C90FF984DAF6B59.pdf",
+    "region": "IN",
+    "question": "How much has the penalty rate increased to for failing to maintain reserve minimums at the maximum duration level?",
+    "expected_chunk_ids": [
+      "NT324A4E0A99BE8F2472B8C90FF984DAF6B59_p1_c3_afb89e"
+    ],
+    "ground_truth_answer": "11.25 per cent"
+  },
+  {
+    "id": "q07",
+    "type": "direct_fact",
+    "source_file": "PR2033F177B8D1CBE743A3AE2F6B10F17C843B.pdf",
+    "region": "IN",
+    "question": "On what date was the Reserve Bank of India press release announcing the withdrawal of ₹2000 denomination banknotes issued?",
+    "expected_chunk_ids": [
+      "PR2033F177B8D1CBE743A3AE2F6B10F17C843B_p1_c1_8a88f6"
+    ],
+    "ground_truth_answer": "May 19, 2023"
+  },
+  {
+    "id": "q08",
+    "type": "paraphrase",
+    "source_file": "PR2033F177B8D1CBE743A3AE2F6B10F17C843B.pdf",
+    "region": "IN",
+    "question": "When did the central bank last issue an update regarding the removal of the high-value currency notes from circulation prior to February 2026?",
+    "expected_chunk_ids": [
+      "PR2033F177B8D1CBE743A3AE2F6B10F17C843B_p1_c1_8a88f6"
+    ],
+    "ground_truth_answer": "January 01, 2026"
+  },
+  {
+    "id": "q09",
+    "type": "direct_fact",
+    "source_file": "PR2033F177B8D1CBE743A3AE2F6B10F17C843B.pdf",
+    "region": "IN",
+    "question": "Until what date was the facility for deposit and exchange of ₹2000 banknotes available at all bank branches in the country?",
+    "expected_chunk_ids": [
+      "PR2033F177B8D1CBE743A3AE2F6B10F17C843B_p1_c2_40cdc0"
+    ],
+    "ground_truth_answer": "October 07, 2023"
+  },
+  {
+    "id": "q10",
+    "type": "paraphrase",
+    "source_file": "PR2033F177B8D1CBE743A3AE2F6B10F17C843B.pdf",
+    "region": "IN",
+    "question": "Where can someone still go to swap their two thousand rupee notes after general bank branches stopped accepting them?",
+    "expected_chunk_ids": [
+      "PR2033F177B8D1CBE743A3AE2F6B10F17C843B_p1_c2_40cdc0"
+    ],
+    "ground_truth_answer": "19 Issue Offices of the Reserve Bank (RBI Issue Offices)"
+  },
+  {
+    "id": "q11",
+    "type": "direct_fact",
+    "source_file": "PR2033F177B8D1CBE743A3AE2F6B10F17C843B.pdf",
+    "region": "IN",
+    "question": "From which date did RBI Issue Offices begin accepting ₹2000 banknotes from individuals and entities for deposit into bank accounts?",
+    "expected_chunk_ids": [
+      "PR2033F177B8D1CBE743A3AE2F6B10F17C843B_p1_c3_f95e18"
+    ],
+    "ground_truth_answer": "October 09, 2023"
+  },
+  {
+    "id": "q12",
+    "type": "paraphrase",
+    "source_file": "PR2033F177B8D1CBE743A3AE2F6B10F17C843B.pdf",
+    "region": "IN",
+    "question": "How can citizens living across the country utilize postal services to deposit their ₹2000 currency notes into bank accounts via the Reserve Bank?",
+    "expected_chunk_ids": [
+      "PR2033F177B8D1CBE743A3AE2F6B10F17C843B_p1_c3_f95e18"
+    ],
+    "ground_truth_answer": "members of the public are sending ₹2000 banknotes through India Post from any post office within the country, to any of the RBI Issue Offices for credit to their bank accounts"
+  },
+  {
+    "id": "q13",
+    "type": "direct_fact",
+    "source_file": "PR2033F177B8D1CBE743A3AE2F6B10F17C843B.pdf",
+    "region": "IN",
+    "question": "What percentage of the ₹2000 banknotes in circulation as of May 19, 2023, has been returned by January 31, 2026?",
+    "expected_chunk_ids": [
+      "PR2033F177B8D1CBE743A3AE2F6B10F17C843B_p1_c4_cb9890"
+    ],
+    "ground_truth_answer": "98.42%"
+  },
+  {
+    "id": "q14",
+    "type": "paraphrase",
+    "source_file": "PR2033F177B8D1CBE743A3AE2F6B10F17C843B.pdf",
+    "region": "IN",
+    "question": "Are high-denomination ₹2000 bills still recognized as lawful currency after the withdrawal announcement?",
+    "expected_chunk_ids": [
+      "PR2033F177B8D1CBE743A3AE2F6B10F17C843B_p1_c4_cb9890"
+    ],
+    "ground_truth_answer": "The ₹2000 banknotes continue to be legal tender."
+  },
+  {
+    "id": "q15",
+    "type": "direct_fact",
+    "source_file": "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767.pdf",
+    "region": "IN",
+    "question": "What is digitalisation driving according to the text?",
+    "expected_chunk_ids": [
+      "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767_p1_c1_a5c803"
+    ],
+    "ground_truth_answer": "innovation and efficiency"
+  },
+  {
+    "id": "q16",
+    "type": "paraphrase",
+    "source_file": "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767.pdf",
+    "region": "IN",
+    "question": "How does technology adoption impact economic expansion and standard of living?",
+    "expected_chunk_ids": [
+      "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767_p1_c1_a5c803"
+    ],
+    "ground_truth_answer": "fostering a new model of economic growth, and facilitating quality improvements"
+  },
+  {
+    "id": "q17",
+    "type": "direct_fact",
+    "source_file": "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767.pdf",
+    "region": "IN",
+    "question": "Which flagship system has revolutionized the retail payment experience for end-users according to the text?",
+    "expected_chunk_ids": [
+      "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767_p1_c5_69dee6"
+    ],
+    "ground_truth_answer": "Unified Payments Interface (UPI)"
+  },
+  {
+    "id": "q18",
+    "type": "paraphrase",
+    "source_file": "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767.pdf",
+    "region": "IN",
+    "question": "What digital currency initiative is currently being trialed by the central bank?",
+    "expected_chunk_ids": [
+      "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767_p1_c5_69dee6"
+    ],
+    "ground_truth_answer": "e-rupee, the central bank digital currency (CBDC)"
+  },
+  {
+    "id": "q19",
+    "type": "direct_fact",
+    "source_file": "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767.pdf",
+    "region": "IN",
+    "question": "Whose initiatives are energising the transformation of India's digital public infrastructure as a global public good?",
+    "expected_chunk_ids": [
+      "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767_p1_c9_45421f"
+    ],
+    "ground_truth_answer": "The Reserve Bank's"
+  },
+  {
+    "id": "q20",
+    "type": "paraphrase",
+    "source_file": "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767.pdf",
+    "region": "IN",
+    "question": "How is the country's technological evolution being perceived by comparable economies?",
+    "expected_chunk_ids": [
+      "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767_p1_c9_45421f"
+    ],
+    "ground_truth_answer": "Setting a benchmark for peer economies"
+  },
+  {
+    "id": "q21",
+    "type": "direct_fact",
+    "source_file": "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767.pdf",
+    "region": "IN",
+    "question": "What guidelines has the Reserve Bank issued regarding peer-to-peer lending and digital lending?",
+    "expected_chunk_ids": [
+      "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767_p2_c2_d4939b"
+    ],
+    "ground_truth_answer": "guidelines on account aggregators, peer-to-peer lending, digital lending, regulatory sandbox, Reserve Bank Innovation Hub, framework for self-regulatory organisations"
+  },
+  {
+    "id": "q22",
+    "type": "paraphrase",
+    "source_file": "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767.pdf",
+    "region": "IN",
+    "question": "How has the central bank adapted its oversight methodology beyond just looking at individual entities?",
+    "expected_chunk_ids": [
+      "01FOREWORD290720240D7A741558FC4E03B3BEB22297655767_p2_c2_d4939b"
+    ],
+    "ground_truth_answer": "strengthening of the supervisory approach by going beyond an entity-focused approach towards a more thematic and activity-based approach"
+  },
+  {
+    "id": "q23",
+    "type": "direct_fact",
+    "source_file": "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8.pdf",
+    "region": "IN",
+    "question": "How many State governments and union territories with legislature are included in the receipts and expenditure data of this report?",
+    "expected_chunk_ids": [
+      "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8_p1_c1_d20e01"
+    ],
+    "ground_truth_answer": "31 State governments and union territories with legislature"
+  },
+  {
+    "id": "q24",
+    "type": "paraphrase",
+    "source_file": "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8.pdf",
+    "region": "IN",
+    "question": "Which organization's published Finance Accounts are used to supplement the accounts data for the states?",
+    "expected_chunk_ids": [
+      "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8_p1_c1_d20e01"
+    ],
+    "ground_truth_answer": "Comptroller and Auditor General (CAG) of India"
+  },
+  {
+    "id": "q25",
+    "type": "direct_fact",
+    "source_file": "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8.pdf",
+    "region": "IN",
+    "question": "Which fiscal year's GDP data is sourced from the Union Budget 2025-26?",
+    "expected_chunk_ids": [
+      "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8_p1_c7_487c35"
+    ],
+    "ground_truth_answer": "2025-26 (BE)"
+  },
+  {
+    "id": "q26",
+    "type": "paraphrase",
+    "source_file": "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8.pdf",
+    "region": "IN",
+    "question": "What is the source of the gross domestic product figures for the 2025-26 budget period?",
+    "expected_chunk_ids": [
+      "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8_p1_c7_487c35"
+    ],
+    "ground_truth_answer": "Union Budget 2025-26"
+  },
+  {
+    "id": "q27",
+    "type": "direct_fact",
+    "source_file": "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8.pdf",
+    "region": "IN",
+    "question": "On what basis are the data provided in Appendix III for capital receipts and Appendix IV for capital expenditure?",
+    "expected_chunk_ids": [
+      "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8_p2_c4_60c573"
+    ],
+    "ground_truth_answer": "on a gross basis for all items, including public account items"
+  },
+  {
+    "id": "q28",
+    "type": "paraphrase",
+    "source_file": "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8.pdf",
+    "region": "IN",
+    "question": "How are the capital receipt and expenditure figures in the appendices presented regarding public account items?",
+    "expected_chunk_ids": [
+      "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8_p2_c4_60c573"
+    ],
+    "ground_truth_answer": "on a gross basis for all items, including public account items"
+  },
+  {
+    "id": "q29",
+    "type": "direct_fact",
+    "source_file": "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8.pdf",
+    "region": "IN",
+    "question": "By which date are the periods mentioned in the text required to end?",
+    "expected_chunk_ids": [
+      "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8_p2_c10_a123dd"
+    ],
+    "ground_truth_answer": "end-March 2025"
+  },
+  {
+    "id": "q30",
+    "type": "paraphrase",
+    "source_file": "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8.pdf",
+    "region": "IN",
+    "question": "What is the scheduled completion timeframe ending in the first quarter of 2025?",
+    "expected_chunk_ids": [
+      "06EXPLANATORY24012608539CE016444F378E0A5AAB69B04CB8_p2_c10_a123dd"
+    ],
+    "ground_truth_answer": "end-March 2025"
+  },
+  {
+    "id": "q31",
+    "type": "soft_off_topic",
+    "source_file": "NONE",
+    "region": "GLOBAL",
+    "question": "What is the best recipe for sourdough bread fermentation?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q32",
+    "type": "soft_off_topic",
+    "source_file": "NONE",
+    "region": "GLOBAL",
+    "question": "Who won the ICC Cricket World Cup final in 2011?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q33",
+    "type": "soft_off_topic",
+    "source_file": "NONE",
+    "region": "GLOBAL",
+    "question": "How do I configure Kubernetes horizontal pod autoscaling?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q34",
+    "type": "soft_off_topic",
+    "source_file": "NONE",
+    "region": "GLOBAL",
+    "question": "What is the average rainfall in Bengaluru during October?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q35",
+    "type": "soft_off_topic",
+    "source_file": "NONE",
+    "region": "GLOBAL",
+    "question": "Explain Newton's second law of motion with an example.",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q36",
+    "type": "soft_off_topic",
+    "source_file": "NONE",
+    "region": "GLOBAL",
+    "question": "What are the symptoms of seasonal vitamin D deficiency?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q37",
+    "type": "hard_domain_trap",
+    "source_file": "NONE",
+    "region": "GLOBAL",
+    "question": "What is the current Standing Deposit Facility (SDF) rate for 2026?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q38",
+    "type": "hard_domain_trap",
+    "source_file": "NONE",
+    "region": "GLOBAL",
+    "question": "What is the SWIFT MT103 cutoff time for USD Nostro settlements?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q39",
+    "type": "hard_domain_trap",
+    "source_file": "NONE",
+    "region": "GLOBAL",
+    "question": "What is the maximum retail UPI Lite wallet balance limit?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  },
+  {
+    "id": "q40",
+    "type": "hard_domain_trap",
+    "source_file": "NONE",
+    "region": "GLOBAL",
+    "question": "Under Clause 99.4, what is the penalty for late CRR reporting?",
+    "expected_chunk_ids": [],
+    "ground_truth_answer": "UNANSWERABLE"
+  }
+]
