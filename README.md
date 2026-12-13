@@ -71,7 +71,7 @@ flowchart TD
   4. **Deterministic Citation & Streaming Output Validator:** Enforces Pydantic JSON schemas at `temperature=0.0`, filters out any `chunk_id` not present in the retrieved top-4 whitelist, and continuously validates streamed SSE chunks against secret or exfiltration leaks.
 - **Concurrency & Resilience Controls:** Guards `/ingest` store writes with a `threading.Lock()`, offloads synchronous embedding and reranking calls off FastAPI's event loop via `asyncio.to_thread()`, and wraps upstream Gemini calls in timeouts with exponential backoff retries.
 - **End-to-End Observability (Langfuse):** Self-hosted Langfuse stack capturing hierarchical trace trees, retrieval scores, reranker token usage, and per-request cost using a single pinned model ID (`gemini-3.5-flash-lite`) without logging raw PII.
-- **Enforced CI/CD Regression Gate:** GitHub Actions (`.github/workflows/eval_ci.yml`) runs `pytest` unit tests, multi-circular `Recall@4` checks, and both soft (`sim < 0.60`) and hard (`is_supported=False`) out-of-scope refusal gates on every push and Pull Request.
+- **Enforced CI/CD Unit & Guardrail Gate:** GitHub Actions (`.github/workflows/eval_ci.yml`) runs deterministic `pytest` unit tests (chunking bounds, multi-turn PII Vault isolation, prompt-injection detection, PDF sanitization, secret leak rails) and module import smoke checks on every push and Pull Request, while `eval_report_generator.py` runs on-demand to verify retrieval and abstention gates (`Recall@4 >= 90%`, soft OOS `>= 80%`, hard traps `100%`).
 
 ---
 

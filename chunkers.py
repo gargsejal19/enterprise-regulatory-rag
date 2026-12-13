@@ -50,7 +50,7 @@ def chunk_by_heading(text: str, max_size: int = 600) -> list[str]:
     return chunks
 
 
-def chunk_by_clause(text: str, max_size: int = 1000, overlap: int = 150) -> list[str]:
+def chunk_by_clause(text: str, max_size: int = 600) -> list[str]:
     """Splits regulatory text on numbered/lettered clauses while bounding chunk size."""
     clause_pattern = re.compile(
         r"(?=(?:^|\n)\s*(?:\d+(?:\.\d+)*\.|\([a-z0-9]+\)|Section\s+\d+|Clause\s+\d+|Rule\s+\d+)\s+)",
@@ -70,8 +70,6 @@ def chunk_by_clause(text: str, max_size: int = 1000, overlap: int = 150) -> list
         header = lines[0].strip()
         body = "\n".join(lines[1:]).strip()
 
-        # If the first line/heading itself is >= max_size (or leaves < 200 chars for body),
-        # split the whole section cleanly with chunk_recursive instead of passing a negative budget.
         remaining_budget = max_size - len(header) - 1
         if remaining_budget < 200 or not body:
             chunks.extend(chunk_recursive(section, max_size=max_size))

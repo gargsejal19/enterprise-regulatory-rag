@@ -1,4 +1,4 @@
-name: P1 RAG Unit & Guardrail CI
+name: P1 RAG Unit & Guardrail CI Gate
 
 on:
   push:
@@ -9,7 +9,6 @@ on:
 jobs:
   unit-and-guardrail-tests:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4

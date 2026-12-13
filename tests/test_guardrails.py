@@ -6,10 +6,10 @@ def test_chunk_by_clause_handles_long_opening_line():
     long_header = "1. " + ("Regulatory capital adequacy directive " * 35)  # ~1,333 chars > max_size
     body = "Banks must maintain Tier-1 capital at all times. Quarterly filings are mandatory."
     section = f"{long_header}\n{body}"
-    chunks = chunk_by_clause(section, max_size=1000, overlap=150)
+    chunks = chunk_by_clause(section, max_size=1000)
     assert len(chunks) <= 3
     assert sum(len(c) for c in chunks) < len(section) * 2
-    
+
 def test_pii_vault_multi_turn_distinct_entities():
     vault = PIIVault()
     q1 = vault.redact("Check account for rahul@bank.com and PAN ABCDE1234F")
