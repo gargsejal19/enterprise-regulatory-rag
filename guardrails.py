@@ -13,32 +13,36 @@ PII_PATTERNS = {
 
 @dataclass
 class PIIVault:
-    mapping: dict[str, str] = field(default_factory=dict)
+    def __init__(self):
+        self._vault: dict[str, str] = {}
+        self._reverse: dict[str, str] = {}
+        self._counts: dict[str, int] = {}
 
     def redact(self, text: str) -> str:
-        """Replace PII with reversible tokens like [EMAIL_1] before sending to LLM."""
-        redacted = text
-        for entity_type, pattern in PII_PATTERNS.items():
-            counter = 1
-
-            def _replace(match: re.Match) -> str:
-                nonlocal counter
+        if not text:
+            return text
+        masked = text
+        for label, pattern in PII_PATTERNS.items():
+            def _repl(match: re.Match, lbl: str = label) -> str:
                 raw_val = match.group(0)
-                placeholder = f"[{entity_type}_{counter}]"
-                self.mapping[placeholder] = raw_val
-                counter += 1
-                return placeholder
+                if raw_val in self._reverse:
+                    return self._reverse[raw_val]
+                self._counts[lbl] = self._counts.get(lbl, 0) + 1
+                token = f"[{lbl}_{self._counts[lbl]}]"
+                self._vault[token] = raw_val
+                self._reverse[raw_val] = token
+                return token
 
-            redacted = re.sub(pattern, _replace, redacted)
-        return redacted
+            masked = re.sub(pattern, _repl, masked)
+        return masked
 
     def restore(self, text: str) -> str:
-        """Re-hydrate placeholders in the final response for authorized callers."""
+        if not text:
+            return text
         restored = text
-        for placeholder, original_val in self.mapping.items():
-            restored = restored.replace(placeholder, original_val)
+        for token, raw_val in self._vault.items():
+            restored = restored.replace(token, raw_val)
         return restored
-
 
 # --- 2. Prompt Injection & Malicious Document Sanitizer ---
 INJECTION_SIGNATURES = [

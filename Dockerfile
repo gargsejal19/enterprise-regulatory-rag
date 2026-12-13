@@ -17,7 +17,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
       langfuse \
       python-multipart
 
-COPY p1_rag_api.py guardrails.py p1_vector_store.json ./
+COPY p1_rag_api.py guardrails.py chunkers.py reranker.py p1_vector_store.json ./
 
 EXPOSE 8000
 

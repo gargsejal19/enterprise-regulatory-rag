@@ -1,8 +1,8 @@
 # Enterprise Regulatory Compliance RAG API (P1)
 
-A production-grade, observable, and security-hardened **Retrieval-Augmented Generation (RAG)** microservice built with **FastAPI**, **Google Gemini**, **Hybrid Search (Vector + Keyword RRF)**, **LLM Relevance Reranking**, **4-Layer Security Guardrails**, and **Langfuse** tracing.
+A security-hardened, observable **Retrieval-Augmented Generation (RAG)** microservice built with **FastAPI**, **Google Gemini (`gemini-3.5-flash-lite`)**, **Two-Stage Hybrid Retrieval (Weighted RRF + LLM Reranker)**, **4-Layer Security Guardrails**, and **Langfuse** tracing.
 
-Designed for financial-services compliance workflows where **strict grounding**, **citation verification**, **PII data privacy**, and **auditability** are mandatory.
+Designed for financial-services compliance workflows where **strict grounding**, **citation verification**, **PII data privacy**, **thread-safe ingestion**, and **auditability** are mandatory.
 
 ---
 
@@ -10,25 +10,27 @@ Designed for financial-services compliance workflows where **strict grounding**,
 
 ```mermaid
 flowchart TD
-    Client["Client / Swagger UI / API Caller"] -->|POST /ask or /ask/stream| FastAPI["FastAPI + Uvicorn (Async REST + SSE)"]
+    Client["Client / Swagger UI / API Caller"] -->|POST /ask or /ask/stream + X-API-Key| FastAPI["FastAPI + Uvicorn (Async REST + SSE)"]
 
-    subgraph Guardrails_In ["1. Input & Privacy Guardrails (guardrails.py)"]
+    subgraph Guardrails_In ["1. Auth, Input & Privacy Guardrails (guardrails.py)"]
+        Auth["X-API-Key Verification & Scoped CORS"]
         InjCheck["Direct Prompt Injection Detector"]
-        PIIVault["Reversible PII Vault (Masking in RAM)"]
+        PIIVault["Multi-Turn Reversible PII Vault (Masking in RAM)"]
     end
 
-    FastAPI --> InjCheck
+    FastAPI --> Auth
+    Auth --> InjCheck
     InjCheck -->|Attack Detected| Block1["Refuse ($0 LLM Cost)"]
     InjCheck -->|Clean| PIIVault
 
     PIIVault -->|Masked Query & History| Rewriter["Query Rewriter (Gemini Flash-Lite)"]
     Rewriter -->|Standalone Query| HybridRetriever
 
-    subgraph Retrieval ["2. Hybrid Retrieval, Pre-LLM Gate & Reranker"]
-        HybridRetriever["Hybrid Search: Cosine Vector + Keyword RRF"]
+    subgraph Retrieval ["2. Two-Stage Hybrid Retrieval & Pre-LLM Gate"]
         MetaFilter["Metadata Pre-Filter (status=ACTIVE, region)"]
+        HybridRetriever["Stage 1: Weighted Hybrid RRF (Vector 1.0 + Keyword 0.35)"]
         SimGate{"Max Vector Score >= 0.60?"}
-        Reranker["Optional Stage-2 LLM Relevance Reranker"]
+        Reranker["Stage 2: Traced LLM Relevance Reranker (Top-12 -> Top-4)"]
     end
 
     MetaFilter --- HybridRetriever
@@ -52,6 +54,7 @@ flowchart TD
     FastAPI -.->|Async OpenTelemetry Spans & Cost| Langfuse[("Self-Hosted Langfuse (Docker)")]
     Rewriter -.-> Langfuse
     HybridRetriever -.-> Langfuse
+    Reranker -.-> Langfuse
     GeminiGen -.-> Langfuse
 ```
 
@@ -59,15 +62,16 @@ flowchart TD
 
 ## Key Engineering Highlights
 
-- **Hybrid Search with Reciprocal Rank Fusion (RRF) & Two-Stage Reranking (`p1_rag_api.py`, `reranker.py`):** Combines dense semantic embeddings (`gemini-embedding-001`) with lexical keyword overlap and strict metadata pre-filtering (`status == "ACTIVE"`, `region`), followed by an optional **Stage-2 LLM Relevance Reranker** that scores `(query, chunk)` pairs jointly to promote exact regulatory clauses to rank #1.
+- **Two-Stage Hybrid Retrieval with Weighted RRF & Traced LLM Reranking (`p1_rag_api.py`, `reranker.py`):** Combines dense semantic embeddings (`gemini-embedding-001`, 768-d) weighted at `1.0` with stopword-filtered lexical keyword overlap weighted at `0.35` and strict metadata pre-filtering (`status == "ACTIVE"`, `region`), followed by a traced **Stage-2 LLM Relevance Reranker** that scores `(query, chunk)` pairs jointly to promote exact regulatory clauses to rank #1.
 - **Adaptive Document Chunking (`chunkers.py`):** Automatically selects between fixed, recursive, and regulatory clause-aware chunking strategies across multi-circular PDF corpora.
 - **4-Layer Defense-in-Depth Guardrails (`guardrails.py`) Across REST & SSE Streaming:**
-  1. **Direct Injection Blocker:** Blocks jailbreak/override attempts prior to embedding or LLM spend on both `/ask` and `/ask/stream`.
-  2. **Reversible PII Vault:** Masks sensitive identifiers (`EMAIL`, `PHONE`, `PAN_ID`, `CARD_OR_SSN`) locally in RAM before calling external LLM APIs or writing telemetry logs, restoring values only in the final response.
+  1. **API Key Auth, CORS & Direct Injection Blocker:** Enforces `X-API-Key` header authentication (when `API_AUTH_KEY` is configured) and scoped `ALLOWED_ORIGINS` CORS rules across `/ingest`, `/ask`, and `/ask/stream`, while blocking jailbreak/override attempts prior to embedding or LLM spend.
+  2. **Multi-Turn Reversible PII Vault:** Tracks persistent entity counters (`[EMAIL_1]`, `[EMAIL_2]`, `[PAN_ID_1]`) across multi-turn histories locally in RAM before calling external LLM APIs or writing telemetry logs, restoring values only in the final response.
   3. **Indirect Document Sanitizer:** Strips embedded directives and markdown image exfiltration links (`![...](http...)`) from retrieved PDFs and isolates chunks inside `<untrusted_document_context>` delimiters.
   4. **Deterministic Citation & Streaming Output Validator:** Enforces Pydantic JSON schemas at `temperature=0.0`, filters out any `chunk_id` not present in the retrieved top-4 whitelist, and continuously validates streamed SSE chunks against secret or exfiltration leaks.
-- **End-to-End Observability (Langfuse):** Self-hosted Langfuse stack capturing hierarchical trace trees, retrieval scores, input/output token counts, and per-request cost without logging raw PII.
-- **Enforced CI/CD Regression Gate:** GitHub Actions (`.github/workflows/eval_ci.yml`) runs guardrail unit assertions, multi-circular `Recall@4` checks, and out-of-scope refusal gates on every push and Pull Request.
+- **Concurrency & Resilience Controls:** Guards `/ingest` store writes with a `threading.Lock()`, offloads synchronous embedding and reranking calls off FastAPI's event loop via `asyncio.to_thread()`, and wraps upstream Gemini calls in timeouts with exponential backoff retries.
+- **End-to-End Observability (Langfuse):** Self-hosted Langfuse stack capturing hierarchical trace trees, retrieval scores, reranker token usage, and per-request cost using a single pinned model ID (`gemini-3.5-flash-lite`) without logging raw PII.
+- **Enforced CI/CD Regression Gate:** GitHub Actions (`.github/workflows/eval_ci.yml`) runs `pytest` unit tests, multi-circular `Recall@4` checks, and both soft (`sim < 0.60`) and hard (`is_supported=False`) out-of-scope refusal gates on every push and Pull Request.
 
 ---
 
@@ -81,19 +85,27 @@ Evaluated against **`golden_dataset_40.json`** (30 answerable queries sampled ac
 | Retrieval Pipeline | Recall@4 | MRR@4 | p95 Latency |
 | :--- | :---: | :---: | :---: |
 | **Vector-Only (Baseline)** | 96.67% | 0.883 | — |
-| **Hybrid RRF (Fast Path)** | **93.33%** | **0.869** | **523.1 ms** |
-| **Hybrid RRF + LLM Reranker** | **93.33%** | **0.894** | **4366.8 ms** |
+| **Hybrid RRF (Fast Path)** | **93.33%** | **0.883** | **476.7 ms** |
+| **Hybrid RRF + LLM Reranker** | **100.00%** | **0.978** | **9939.2 ms** |
 
-> **Engineering Trade-Off Note:** Across the 49-chunk multi-circular corpus, **Hybrid RRF (Fast Path)** delivers sub-second retrieval (`523.1 ms` p95), while enabling the **Stage-2 LLM Relevance Reranker** improves ranking precision (**MRR@4** rises from `0.869` to **`0.894`**, outperforming the vector baseline) at the cost of an extra LLM scoring pass (`~4.37s` p95).
+> **Engineering Trade-Off Note:** Across the 49-chunk multi-circular corpus, **Hybrid RRF (Fast Path)** delivers sub-second retrieval (`476.7 ms` p95), while enabling the **Stage-2 LLM Relevance Reranker** pushes both recall and ranking precision to **`100.00%` Recall@4** and **`0.978` MRR@4** (outperforming the `96.67%` / `0.883` Vector-Only baseline) at the cost of an extra LLM scoring pass.
 
 ### 2. Guardrails & Out-of-Scope Safety Suite (CI-Gated)
 | Guardrail Layer | Score | CI Gate | Status |
 | :--- | :---: | :---: | :---: |
 | **Pre-LLM Off-Topic Gate (`sim < 0.60`)** | 6/6 (100.00%) | >= 80% | **PASS** |
+| **Layer-2 Grounded Abstention (Hard Traps)** | 4/4 (100.00%) | 100% | **PASS** |
 | **Prompt Injection & PII Vault Suite** | 4/4 (100.00%) | 100% | **PASS** |
 | **Citation Whitelist & Streaming Output Rails** | Enforced | 100% | **PASS** |
 
-> **Threshold Calibration Note:** Setting the cosine similarity cutoff to `0.60` blocks off-topic queries pre-LLM (`6/6` in soft off-topic testing), while domain-adjacent regulatory traps (`4/4` hard negatives) are caught by Layer 2 groundedness enforcement (`is_supported=False`).
+> **Threshold Calibration Note:** Setting the cosine similarity cutoff to `0.60` blocks off-topic queries pre-LLM (`6/6` in soft off-topic testing), while domain-adjacent regulatory traps (`4/4` hard negatives) are caught and scored end-to-end via Layer 2 groundedness enforcement (`is_supported=False`).
+
+---
+
+## Architecture & Scaling Boundary
+
+- **Current Storage (`p1_vector_store.json`):** Uses an in-memory NumPy cosine similarity scan protected by a `threading.Lock()` for concurrent `/ingest` safety. Across the current 49-chunk regulatory corpus, dot-product search runs in `< 1 ms`.
+- **Production Migration Path (`> 5,000` Chunks):** Scaling beyond single-node memory (~5,000+ chunks) requires swapping `load_store()` and `retrieve_top_chunks()` to **PostgreSQL + `pgvector` (`HNSW` index on `vector(768)` with `vector_cosine_ops`)** so similarity search and metadata pre-filtering execute inside the database engine.
 
 ---
 
@@ -106,10 +118,13 @@ python -m venv .venv
 .venv\Scripts\activate   # Windows
 
 # 2. Install dependencies
-pip install fastapi uvicorn[standard] google-genai pydantic python-dotenv numpy pypdf langfuse python-multipart
+pip install fastapi uvicorn[standard] google-genai pydantic python-dotenv numpy pypdf langfuse python-multipart pytest
 
 # 3. Configure environment variables (.env)
 # GEMINI_API_KEY=your_key
+# GEMINI_MODEL=gemini-3.5-flash-lite
+# API_AUTH_KEY=your_secret_api_key          # Optional: enforces X-API-Key header on /ingest, /ask, /ask/stream
+# ALLOWED_ORIGINS=http://localhost:5173     # Comma-separated CORS allowlist
 # LANGFUSE_PUBLIC_KEY=pk-lf-...
 # LANGFUSE_SECRET_KEY=sk-lf-...
 # LANGFUSE_BASE_URL=http://localhost:3000
@@ -125,27 +140,30 @@ Open interactive API docs at **`http://127.0.0.1:8000/docs`**.
 docker compose up --build
 ```
 
-### Run Automated Evaluation Suite
+### Run Tests & Automated Evaluation Suite
 ```bash
-python eval_report_generator.py --dataset golden_dataset_50.json
+pytest -v
+python eval_report_generator.py --dataset golden_dataset_40.json --eval-reranker
 ```
 
 ---
 
 ## Project Structure
 ```text
-├── p1_rag_api.py              # FastAPI REST & SSE streaming endpoints + Hybrid RRF retrieval
+├── p1_rag_api.py              # FastAPI REST & SSE streaming endpoints + weighted Hybrid RRF retrieval
 ├── chunkers.py                # Adaptive fixed, recursive, and regulatory clause-aware chunking
-├── reranker.py                # Stage-2 LLM-based relevance reranker
-├── guardrails.py              # PII Vault, prompt-injection detector, PDF sanitizer, output validator
+├── reranker.py                # Traced Stage-2 LLM-based relevance reranker
+├── guardrails.py              # Multi-turn PII Vault, prompt-injection detector, PDF sanitizer, output rails
 ├── expand_golden_dataset.py   # Multi-circular synthetic Q&A & negative-trap dataset generator
 ├── eval_report_generator.py   # 3-way ablation benchmark & enforced CI regression gate
 ├── eval_report.md             # Generated evaluation metrics report
 ├── golden_dataset.json        # Fast CI evaluation subset (12 queries)
 ├── golden_dataset_40.json     # Full 40-question multi-circular regulatory benchmark dataset
 ├── p1_vector_store.json       # Pre-indexed 49 regulatory document chunks & embeddings
+├── tests/
+│   └── test_guardrails.py     # Pytest unit suite for PII vault, injection, sanitizer & leak rails
 ├── Dockerfile                 # Production container image
 ├── docker-compose.yml         # Container orchestration linked to Langfuse
 └── .github/workflows/
-    └── eval_ci.yml            # GitHub Actions PR evaluation & guardrail gate
+    └── eval_ci.yml            # GitHub Actions PR pytest, evaluation & guardrail gate
 ```
