@@ -50,23 +50,36 @@ def chunk_by_heading(text: str, max_size: int = 600) -> list[str]:
     return chunks
 
 
-def chunk_by_clause(text: str, max_size: int = 600) -> list[str]:
-    if "\n# " in text or text.lstrip().startswith("# "):
-        return chunk_by_heading(text, max_size=max_size)
-    sections = re.split(r"(?=\n?(?:Section|Clause|Para(?:graph)?)\s+\d+[\.\d]*)", text.strip())
-    chunks = []
-    for sec in sections:
-        sec = sec.strip()
-        if not sec:
+def chunk_by_clause(text: str, max_size: int = 1000, overlap: int = 150) -> list[str]:
+    """Splits regulatory text on numbered/lettered clauses while bounding chunk size."""
+    clause_pattern = re.compile(
+        r"(?=(?:^|\n)\s*(?:\d+(?:\.\d+)*\.|\([a-z0-9]+\)|Section\s+\d+|Clause\s+\d+|Rule\s+\d+)\s+)",
+        re.IGNORECASE,
+    )
+    sections = [s.strip() for s in clause_pattern.split(text) if s and s.strip()]
+    if not sections:
+        return chunk_recursive(text, max_size=max_size)
+
+    chunks: list[str] = []
+    for section in sections:
+        if len(section) <= max_size:
+            chunks.append(section)
             continue
-        if len(sec) <= max_size:
-            chunks.append(sec)
+
+        lines = section.splitlines()
+        header = lines[0].strip()
+        body = "\n".join(lines[1:]).strip()
+
+        # If the first line/heading itself is >= max_size (or leaves < 200 chars for body),
+        # split the whole section cleanly with chunk_recursive instead of passing a negative budget.
+        remaining_budget = max_size - len(header) - 1
+        if remaining_budget < 200 or not body:
+            chunks.extend(chunk_recursive(section, max_size=max_size))
         else:
-            first_line = sec.splitlines()[0]
-            sub_chunks = chunk_recursive(sec, max_size=max_size - len(first_line) - 2)
+            sub_chunks = chunk_recursive(body, max_size=remaining_budget)
             for sub in sub_chunks:
-                prefixed = sub if sub.startswith(first_line) else f"{first_line}\n{sub}"
-                chunks.append(prefixed)
+                chunks.append(f"{header}\n{sub}".strip())
+
     return chunks
 
 def chunk_auto(text: str, max_size: int = 500, overlap: int = 80) -> tuple[list[str], str]:

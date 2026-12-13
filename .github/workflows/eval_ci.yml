@@ -35,3 +35,11 @@ jobs:
           LANGFUSE_SECRET_KEY: ""
         run: |
           python eval_report_generator.py --dataset golden_dataset.json --min-recall 0.75
+      
+      - name: Run Unit Tests & Retrieval + Guardrail CI Gate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LANGFUSE_TRACING_ENABLED: "false"
+        run: |
+          pytest -v
+          python eval_report_generator.py --dataset golden_dataset_40.json --eval-reranker --min-recall 0.90 --min-oos 0.80    

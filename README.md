@@ -88,7 +88,7 @@ Evaluated against **`golden_dataset_40.json`** (30 answerable queries sampled ac
 | **Hybrid RRF (Fast Path)** | **93.33%** | **0.883** | **476.7 ms** |
 | **Hybrid RRF + LLM Reranker** | **100.00%** | **0.978** | **9939.2 ms** |
 
-> **Engineering Trade-Off Note:** Across the 49-chunk multi-circular corpus, **Hybrid RRF (Fast Path)** delivers sub-second retrieval (`476.7 ms` p95), while enabling the **Stage-2 LLM Relevance Reranker** pushes both recall and ranking precision to **`100.00%` Recall@4** and **`0.978` MRR@4** (outperforming the `96.67%` / `0.883` Vector-Only baseline) at the cost of an extra LLM scoring pass.
+> **Engineering Trade-Off Note:** Across the 30-question multi-circular benchmark, **Hybrid RRF (Fast Path)** delivers interactive sub-second retrieval (`476.7 ms` p95; the single-question difference vs. `96.67%` Vector-Only is within 30-sample variance), making it the recommended default for real-time chat UIs. Enabling the **Stage-2 LLM Relevance Reranker** pushes retrieval to **`100.00%` Recall@4** and **`0.978` MRR@4** at a `9.9s` p95 latency cost—ideal for asynchronous compliance audits or high-stakes regulatory sign-offs where precision outweighs sub-second TTFT.
 
 ### 2. Guardrails & Out-of-Scope Safety Suite (CI-Gated)
 | Guardrail Layer | Score | CI Gate | Status |
