@@ -1,10 +1,25 @@
-@"
+# Environment & Secrets
 .env
-.venv/
+.env.*
+!.env.example
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Node / React UI
 node_modules/
 dist/
-p1_vector_store.json
-"@ | Set-Content .gitignore
+build/
+.vite/
 
+# Local artifacts & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
