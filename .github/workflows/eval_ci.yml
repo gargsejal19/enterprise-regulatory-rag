@@ -22,7 +22,7 @@ jobs:
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install fastapi uvicorn google-genai pydantic python-dotenv numpy pypdf langfuse pytest httpx
+          pip install fastapi uvicorn google-genai pydantic python-dotenv numpy pypdf langfuse pytest httpx python-multipart
 
       - name: Run Deterministic Unit & Guardrail Tests
         env:
