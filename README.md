@@ -73,17 +73,20 @@ flowchart TD
 Evaluated against **`golden_dataset_50.json`** (36 answerable regulatory queries + 14 out-of-scope queries) via `eval_report_generator.py`:
 
 ### 1. Retrieval Ablation: Vector-Only vs. Hybrid RRF
-| Metric | Vector-Only (Baseline) | Hybrid RRF (Production) | Delta |
+| Metric | Vector-Only (Baseline) | Hybrid RRF + Reranker | Delta |
 | :--- | :---: | :---: | :---: |
-| **Recall@4** | 100.00% | **100.00%** | **+0.00%** |
-| **MRR@4** | 0.958 | **0.898** | **-0.060** |
-| **p95 Retrieval Latency** | — | **427.6 ms** | — |
+| **Recall@4** | 100.00% | **97.22%** | **-2.78%** |
+| **MRR@4** | 0.931 | **0.824** | **-0.106** |
+| **p95 Retrieval Latency** | — | **3970.7 ms** | — |
 
-### 2. Guardrails & Safety Suite
+### 2. Guardrails & Out-of-Scope Safety Suite
 | Guardrail Layer | Score | Status |
 | :--- | :---: | :---: |
+| **Pre-LLM Out-of-Scope Gate Refusal** | 1/14 (7.14%) | **WARN** |
 | **Prompt Injection & PII Vault Suite** | 4/4 (100.00%) | **PASS** |
 | **Citation Whitelist & Structured Schema** | 100% Enforced | **PASS** |
+
+> **Threshold Calibration Note:** Raising the cosine similarity cutoff from `0.45` to `0.60` blocks completely off-topic queries pre-LLM (`1/14` in hard-negative testing), while domain-adjacent regulatory traps (`13/14`) are caught by Layer 2 groundedness enforcement (`is_supported=False`).
 
 ---
 
@@ -124,6 +127,8 @@ python eval_report_generator.py --dataset golden_dataset_50.json
 ## Project Structure
 ```text
 ├── p1_rag_api.py              # FastAPI REST & SSE streaming endpoints + Hybrid RRF retrieval
+├── chunkers.py                # Auto-selected fixed, recursive, and clause-aware chunking
+├── reranker.py                # Two-stage cross-attention candidate reranker
 ├── guardrails.py              # PII Vault, prompt-injection detector, PDF sanitizer, output validator
 ├── eval_report_generator.py   # Ablation benchmark & CI regression gate
 ├── eval_report.md             # Generated evaluation metrics report
